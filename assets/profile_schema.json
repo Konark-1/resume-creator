@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TailoredCandidateProfile",
+  "description": "Structured, candidate-agnostic JSON schema for segregating profile data before HTML/PDF resume rendering.",
+  "type": "object",
+  "required": ["meta", "identity", "summary", "skills", "experience", "education"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["archetype", "target_role", "max_pages"],
+      "properties": {
+        "archetype": {
+          "type": "string",
+          "enum": ["fresher", "early_career", "gap_or_transition", "mid_senior", "executive"]
+        },
+        "target_role": { "type": "string" },
+        "target_industry": { "type": "string" },
+        "max_pages": { "type": "integer", "enum": [1, 2], "default": 1 },
+        "accent_color": { "type": "string", "default": "#1E40AF" },
+        "density": {
+          "type": "string",
+          "enum": ["comfortable", "standard", "compact"],
+          "default": "standard"
+        },
+        "section_order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["summary", "skills", "experience", "projects", "education", "certifications", "achievements"]
+          }
+        },
+        "section_titles": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": ["full_name", "headline", "location", "phone", "email"],
+      "properties": {
+        "full_name": { "type": "string" },
+        "headline": { "type": "string" },
+        "location": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "url"],
+            "properties": {
+              "label": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "description": "3-line maximum executive or role-tailored pitch (40-55 words recommended)."
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "items"],
+        "properties": {
+          "category": { "type": "string" },
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              { "type": "array", "items": { "type": "string" } }
+            ]
+          }
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "organization", "dates", "bullets"],
+        "properties": {
+          "entry_type": {
+            "type": "string",
+            "enum": ["role", "internship", "upskilling", "freelance"],
+            "default": "role"
+          },
+          "title": { "type": "string" },
+          "organization": { "type": "string" },
+          "location": { "type": "string" },
+          "dates": { "type": "string" },
+          "badge": { "type": "string" },
+          "sub_link": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          },
+          "bullets": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "bullets"],
+        "properties": {
+          "title": { "type": "string" },
+          "stack_or_subtitle": { "type": "string" },
+          "dates": { "type": "string" },
+          "url_label": { "type": "string" },
+          "url": { "type": "string" },
+          "bullets": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["degree", "institution", "dates"],
+        "properties": {
+          "degree": { "type": "string" },
+          "institution": { "type": "string" },
+          "details": { "type": "string" },
+          "dates": { "type": "string" }
+        }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "issuer"],
+        "properties": {
+          "name": { "type": "string" },
+          "issuer": { "type": "string" },
+          "details": { "type": "string" },
+          "dates": { "type": "string" }
+        }
+      }
+    },
+    "achievements": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

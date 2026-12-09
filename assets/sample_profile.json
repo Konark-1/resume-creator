@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "archetype": "mid_senior",
+    "target_role": "Senior Backend Engineer",
+    "target_industry": "FinTech & SaaS",
+    "max_pages": 1,
+    "accent_color": "#0F4C81",
+    "density": "standard"
+  },
+  "identity": {
+    "full_name": "AARAV SHARMA",
+    "headline": "Senior Backend Engineer | Distributed APIs • Python • Go • AWS | 5+ YOE",
+    "location": "Bengaluru, India",
+    "phone": "+91 9876543210",
+    "email": "aarav.sharma@example.com",
+    "links": [
+      { "label": "linkedin.com/in/aaravsharma", "url": "https://www.linkedin.com/in/aaravsharma/" },
+      { "label": "github.com/aaravsharma", "url": "https://github.com/aaravsharma" }
+    ]
+  },
+  "summary": "Backend Engineer with 5+ years scaling high-throughput payments and ledger APIs across FinTech SaaS platforms. Deep expertise in Python, Go, PostgreSQL, Redis, and AWS—cutting p95 checkout latency by 62% and sustaining 99.98% uptime across 12M+ monthly transactions.",
+  "skills": [
+    { "category": "Languages & Frameworks", "items": "Python (FastAPI, Django), Go, SQL, TypeScript (Node.js)" },
+    { "category": "Databases & Messaging", "items": "PostgreSQL, Redis, MongoDB, Apache Kafka, RabbitMQ" },
+    { "category": "Cloud & Reliability", "items": "AWS (ECS, Lambda, RDS, S3), Docker, Kubernetes, Terraform, Prometheus" },
+    { "category": "Engineering Practices", "items": "Distributed Systems, Idempotent Payment APIs, CI/CD, Load Testing" }
+  ],
+  "experience": [
+    {
+      "entry_type": "role",
+      "title": "Senior Backend Engineer",
+      "organization": "PayGrid Technologies",
+      "location": "Bengaluru",
+      "dates": "Apr 2024 – Present",
+      "bullets": [
+        "Architected an idempotent settlement pipeline in Go and PostgreSQL processing **400K+ daily payouts** with zero double-debit incidents.",
+        "Implemented Redis write-through caching and query indexing across core ledger endpoints, slashing **p95 latency from 380ms to 145ms**.",
+        "Led 4-engineer migration of monolithic webhook workers to Kafka consumers, raising retry throughput by **3.4x** during peak billing cycles."
+      ]
+    },
+    {
+      "entry_type": "role",
+      "title": "Software Engineer — Platform APIs",
+      "organization": "CloudNova Systems",
+      "location": "Gurugram",
+      "dates": "Jul 2021 – Mar 2024",
+      "bullets": [
+        "Built multi-tenant RBAC and rate-limiting middleware in Python/FastAPI serving **180+ enterprise SaaS accounts**.",
+        "Optimized batch ETL invoicing jobs via partitioned SQL queries, reducing nightly compute runtime from **3.5 hrs to 28 mins**.",
+        "Authored automated integration test suites and Canary deployment checks, cutting production rollback frequency by **45%**."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "OpenLedger — Lightweight Idempotency & Webhook Proxy",
+      "stack_or_subtitle": "Go, Redis, Docker",
+      "dates": "2025",
+      "url_label": "GitHub ↗",
+      "url": "https://github.com/aaravsharma/openledger",
+      "bullets": [
+        "Built an open-source reverse-proxy middleware enforcing cryptographic HMAC webhook validation and deduplication keys under 5ms overhead."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech in Computer Science & Engineering",
+      "institution": "Netaji Subhas University of Technology (NSUT), New Delhi",
+      "details": "CGPA: 8.42 / 10",
+      "dates": "2017 – 2021"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Solutions Architect – Associate",
+      "issuer": "Amazon Web Services",
+      "dates": "2024"
+    }
+  ]
+}
